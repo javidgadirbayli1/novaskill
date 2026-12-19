@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14243c">
+    <title>Novaskill — Commercial Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">NOVA<span>SKILL</span></div>
+        <div class="sidebar-caption">COMMERCIAL INTELLIGENCE</div>
+
+        <nav>
+            <a href="#overview" class="active">Обзор</a>
+            <a href="#demand">Поток обращений</a>
+            <a href="#operations">Эффективность</a>
+            <a href="#staffing">Расчёт штата</a>
+            <a href="#decision">Решение</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            MANAGEMENT REPORT<br>
+            <span>June — August 2026</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">COMMERCIAL INTELLIGENCE / 2026</div>
+                <h1>Масштабирование продаж</h1>
+                <p>Оценка перехода от аутсорсинга к собственной команде</p>
+            </div>
+
+            <div class="period-badge">ИЮНЬ — АВГУСТ 2026</div>
+        </header>
+
+        <!-- 1. EXECUTIVE OVERVIEW -->
+        <section id="overview" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-number">01 / EXECUTIVE OVERVIEW</div>
+                    <h2>Бизнес-ситуация</h2>
+                    <p>Ключевые показатели выбранного периода</p>
+                </div>
+
+                <div class="control">
+                    <label for="monthSelect">Период</label>
+                    <select id="monthSelect">
+                        <option value="0">Июнь 2026</option>
+                        <option value="1">Июль 2026</option>
+                        <option value="2" selected>Август 2026</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <span>ТЁПЛЫЕ КОНТАКТЫ / ДЕНЬ</span>
+                    <strong id="warmMetric">176</strong>
+                    <small>Новые обращения</small>
+                </article>
+
+                <article class="kpi-card">
+                    <span>ГОРЯЧИЕ ЗАЯВКИ / ДЕНЬ</span>
+                    <strong id="hotMetric">18</strong>
+                    <small>Готовность к покупке</small>
+                </article>
+
+                <article class="kpi-card">
+                    <span>СРЕДНИЙ ПОТОК</span>
+                    <strong>420</strong>
+                    <small>Новых контактов</small>
+                </article>
+
+                <article class="kpi-card accent-card">
+                    <span>МАКСИМАЛЬНЫЙ ПИК</span>
+                    <strong>690</strong>
+                    <small>Новых контактов</small>
+                </article>
+
+            </div>
+
+            <div class="insight-strip">
+                <div class="insight-icon">!</div>
+                <div>
+                    <strong>Главный операционный сигнал</strong>
+                    <p>
+                        64% контактов поступают с 18:30 до 22:30.
+                        Отдел работает 7 дней в неделю,
+                        пиковая нагрузка обычно длится 2 дня.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 2. DEMAND -->
+        <section id="demand" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-number">02 / DEMAND ANALYSIS</div>
+                    <h2>Динамика спроса</h2>
+                    <p>Рост входящего потока и изменение структуры обращений</p>
+                </div>
+
+                <div class="control">
+                    <label for="metricSelect">Показатель</label>
+                    <select id="metricSelect">
+                        <option value="both">Все показатели</option>
+                        <option value="warm">Тёплые контакты</option>
+                        <option value="hot">Горячие заявки</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-title">
+                    <strong>Обращения в день</strong>
+                    <span>Июнь — август 2026</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="demandChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="demand-facts">
+
+                <div>
+                    <span>Горячих заявок в пиковый день</span>
+                    <strong>86</strong>
+                </div>
+
+                <div>
+                    <span>Горячая заявка на новый контакт в августе</span>
+                    <strong>1 : 9,8</strong>
+                </div>
+
+                <div>
+                    <span>Вечерний поток</span>
+                    <strong>64%</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 3. OPERATIONS -->
+        <section id="operations" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-number">03 / SALES OPERATIONS</div>
+                    <h2>Эффективность обработки</h2>
+                    <p>Текущая аутсорсинговая команда</p>
+                </div>
+
+                <span class="source-tag">ДАННЫЕ ЗАДАНИЯ</span>
+            </div>
+
+            <div class="operations-grid">
+
+                <div class="operation-card">
+                    <span>Менеджеров в штате подрядчика</span>
+                    <strong>12</strong>
+                </div>
+
+                <div class="operation-card">
+                    <span>Среднее число менеджеров в смене</span>
+                    <strong>9,2</strong>
+                </div>
+
+                <div class="operation-card">
+                    <span>Попыток звонка на менеджера в день</span>
+                    <strong>96</strong>
+                </div>
+
+                <div class="operation-card">
+                    <span>Сообщений на менеджера в день</span>
+                    <strong>118</strong>
+                </div>
+
+                <div class="operation-card">
+                    <span>Телефонная нагрузка в день</span>
+                    <strong>128 мин</strong>
+                </div>
+
+                <div class="operation-card">
+                    <span>Зафиксированная активность менеджера</span>
+                    <strong>6,2 ч</strong>
+                </div>
+
+            </div>
+
+            <div class="response-panel">
+
+                <div class="response-heading">
+                    <strong>Скорость обработки обращений</strong>
+                    <span>Текущая модель</span>
+                </div>
+
+                <div class="response-metrics">
+
+                    <div>
+                        <strong>8 ч 40 мин</strong>
+                        <span>Медиана первого ответа</span>
+                    </div>
+
+                    <div>
+                        <strong>6%</strong>
+                        <span>Ответ менее чем за 30 минут</span>
+                    </div>
+
+                    <div>
+                        <strong>34%</strong>
+                        <span>Ответ менее чем за 3 рабочих часа</span>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    На 66% входящих сообщений сначала отвечает
+                    автоматическая цепочка. Человек подключается
+                    после появления интереса к продукту.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- 4. STAFFING MODEL -->
+        <section id="staffing" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-number">04 / CAPACITY MODEL</div>
+                    <h2>Расчёт собственной команды</h2>
+                    <p>Проверьте потребность в сотрудниках при разных сценариях нагрузки</p>
+                </div>
+            </div>
+
+            <div class="model-layout">
+
+                <div class="model-controls">
+
+                    <div class="control-block">
+                        <label for="loadScenario">Сценарий нагрузки</label>
+                        <select id="loadScenario">
+                            <option value="average">Средний поток</option>
+                            <option value="peak" selected>Пиковый поток</option>
+                            <option value="custom">Ручная настройка</option>
+                        </select>
+                    </div>
+
+                    <div class="control-block">
+                        <label for="dailyWorkload">
+                            Полезная работа отдела, часов в день
+                        </label>
+                        <input
+                            type="number"
+                            id="dailyWorkload"
+                            min="1"
+                            max="500"
+                            value="45">
+                    </div>
+
+                    <div class="control-block">
+                        <label for="productiveHours">
+                            Полезных часов на менеджера за смену
+                        </label>
+                        <input
+                            type="number"
+                            id="productiveHours"
+                            min="1"
+                            max="12"
+                            value="7">
+                    </div>
+
+                    <div class="control-block">
+                        <label for="reserve">
+                            Дополнительный резерв, %
+                        </label>
+                        <input
+                            type="number"
+                            id="reserve"
+                            min="0"
+                            max="100"
+                            value="0">
+                    </div>
+
+                    <div class="control-block">
+                        <label>График работы</label>
+                        <input
+                            type="text"
+                            value="5/2 — 5 смен в неделю"
+                            disabled>
+                    </div>
+
+                    <div class="control-block">
+                        <label>Покрытие отдела</label>
+                        <input
+                            type="text"
+                            value="7 дней в неделю"
+                            disabled>
+                    </div>
+
+                    <button id="calculateBtn">
+                        Пересчитать штат
+                    </button>
+
+                </div>
+
+                <div class="model-output">
+
+                    <div class="output-card">
+                        <span>Одновременно на линии</span>
+                        <strong id="simultaneousStaff">7</strong>
+                    </div>
+
+                    <div class="output-card highlight-output">
+                        <span>Расчётный штат с резервом</span>
+                        <strong id="requiredStaff">10</strong>
+                    </div>
+
+                    <div class="output-card">
+                        <span>Текущий штат подрядчика</span>
+                        <strong>12</strong>
+                    </div>
+
+                    <div
+                        class="capacity-message"
+                        id="capacityMessage">
+                        Расчёт обновляется автоматически.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="method-note">
+                Методика: полезная работа отдела делится на полезное
+                время одного менеджера за смену. Затем учитывается
+                необходимость покрытия 7 дней в неделю при графике 5/2.
+                Дополнительный резерв задаётся отдельно и не считается
+                подтверждённым исходным показателем.
+            </p>
+
+        </section>
+
+        <!-- 5. DECISION -->
+        <section id="decision" class="section">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-number">05 / MANAGEMENT DECISION</div>
+                    <h2>Управленческое решение</h2>
+                    <p>Результат на основании выбранного сценария</p>
+                </div>
+            </div>
+
+            <div class="decision-card">
+
+                <div
+                    class="decision-status"
+                    id="decisionStatus">
+                    РАСЧЁТНАЯ МОЩНОСТЬ ДОСТАТОЧНА
+                </div>
+
+                <h3 id="decisionTitle">
+                    Собственная команда может покрыть расчётную нагрузку
+                </h3>
+
+                <p id="decisionText">
+                    Расчёт численности показывает ориентир по мощности.
+                    Для решения о переходе необходимо дополнительно
+                    сравнить качество обработки, скорость ответа и конверсию.
+                </p>
+
+                <div class="decision-actions">
+
+                    <div>
+                        <span>Расчётный штат</span>
+                        <strong id="decisionStaff">10 человек</strong>
+                    </div>
+
+                    <div>
+                        <span>Резерв</span>
+                        <strong id="decisionReserve">0%</strong>
+                    </div>
+
+                    <div>
+                        <span>Дней покрытия</span>
+                        <strong id="decisionDays">7 дней</strong>
+                    </div>
+
+                </div>
+
+                <button id="recommendBtn">
+                    Сформировать рекомендацию
+                </button>
+
+                <div
+                    id="recommendation"
+                    class="recommendation"
+                    hidden>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            NOVASKILL · COMMERCIAL INTELLIGENCE · 2026
+            <span>Аналитическая модель на основе данных задания и расчётных допущений</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
