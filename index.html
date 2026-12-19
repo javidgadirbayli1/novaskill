@@ -288,6 +288,45 @@
                             value="7">
                     </div>
 
+                    <!-- НОВЫЙ ИНТЕРАКТИВ: КОЛИЧЕСТВО ОПЕРАТОРОВ -->
+
+                    <div class="control-block operator-control">
+                        <label for="operatorsRange">
+                            Операторов одновременно в смене
+                        </label>
+
+                        <div class="range-header">
+                            <strong id="operatorsValue">7</strong>
+                            <span>человек</span>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="operatorsRange"
+                            min="1"
+                            max="15"
+                            value="7"
+                            step="1">
+
+                        <div class="range-labels">
+                            <span>1 оператор</span>
+                            <span>15 операторов</span>
+                        </div>
+
+                        <div
+                            id="operatorsStatus"
+                            class="operators-status balanced"
+                            aria-live="polite">
+                            Баланс: количество операторов соответствует потребности.
+                        </div>
+
+                        <p
+                            id="workloadPerOperator"
+                            class="range-description">
+                            Нагрузка на одного оператора: 6,4 часа в день.
+                        </p>
+                    </div>
+
                     <div class="control-block">
                         <label for="reserve">
                             Дополнительный резерв, %
@@ -325,7 +364,7 @@
                 <div class="model-output">
 
                     <div class="output-card">
-                        <span>Одновременно на линии</span>
+                        <span>Одновременно на линии по расчёту</span>
                         <strong id="simultaneousStaff">7</strong>
                     </div>
 
@@ -341,7 +380,8 @@
 
                     <div
                         class="capacity-message"
-                        id="capacityMessage">
+                        id="capacityMessage"
+                        aria-live="polite">
                         Расчёт обновляется автоматически.
                     </div>
 

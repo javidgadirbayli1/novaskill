@@ -13,13 +13,49 @@ const hotMetric = document.getElementById("hotMetric");
 
 const AVERAGE_CONTACTS = 420;
 const PEAK_CONTACTS = 690;
-const PEAK_HOT_CONTACTS = 86;
 
 const PEAK_WORKLOAD = 45;
-const MANAGER_HOURS = 7;
 const SHIFTS_PER_WEEK = 5;
 const DEPARTMENT_DAYS = 7;
 const OUTSOURCER_STAFF = 12;
+
+// Элементы управления
+
+const loadScenario = document.getElementById("loadScenario");
+const dailyWorkload = document.getElementById("dailyWorkload");
+const productiveHours = document.getElementById("productiveHours");
+const reserve = document.getElementById("reserve");
+
+// Ползунок операторов
+
+const operatorsRange = document.getElementById("operatorsRange");
+const operatorsValue = document.getElementById("operatorsValue");
+const operatorsStatus = document.getElementById("operatorsStatus");
+const workloadPerOperator = document.getElementById("workloadPerOperator");
+
+// Элементы результатов
+
+const simultaneousStaff = document.getElementById("simultaneousStaff");
+const requiredStaff = document.getElementById("requiredStaff");
+const capacityMessage = document.getElementById("capacityMessage");
+
+const decisionStatus = document.getElementById("decisionStatus");
+const decisionTitle = document.getElementById("decisionTitle");
+const decisionText = document.getElementById("decisionText");
+
+const decisionStaff = document.getElementById("decisionStaff");
+const decisionReserve = document.getElementById("decisionReserve");
+const decisionDays = document.getElementById("decisionDays");
+
+const recommendation = document.getElementById("recommendation");
+
+// Текущие результаты расчёта
+
+let currentStaff = 10;
+let currentSimultaneous = 7;
+let currentBaseStaff = 10;
+let currentReserve = 0;
+let currentOperators = 7;
 
 // График спроса
 
@@ -93,34 +129,25 @@ function updateMonth() {
 
 monthSelect.addEventListener("change", updateMonth);
 
-// Переключение показателей
+// Переключение показателей графика
 
 function updateMetric() {
     const selected = metricSelect.value;
 
-    chart.data.datasets[0].hidden =
-        selected === "hot";
-
-    chart.data.datasets[1].hidden =
-        selected === "warm";
+    chart.data.datasets[0].hidden = selected === "hot";
+    chart.data.datasets[1].hidden = selected === "warm";
 
     chart.update();
 }
 
 metricSelect.addEventListener("change", updateMetric);
 
-// Модель расчёта штата
-
-const loadScenario = document.getElementById("loadScenario");
-const dailyWorkload = document.getElementById("dailyWorkload");
-const productiveHours = document.getElementById("productiveHours");
-const reserve = document.getElementById("reserve");
+// Переключение сценария нагрузки
 
 function updateScenario() {
     if (loadScenario.value === "average") {
         dailyWorkload.value =
-            (PEAK_WORKLOAD * AVERAGE_CONTACTS / PEAK_CONTACTS)
-                .toFixed(1);
+            (PEAK_WORKLOAD * AVERAGE_CONTACTS / PEAK_CONTACTS).toFixed(1);
     }
 
     if (loadScenario.value === "peak") {
@@ -132,6 +159,8 @@ function updateScenario() {
 
 loadScenario.addEventListener("change", updateScenario);
 
+// Изменение параметров расчёта
+
 [dailyWorkload, productiveHours, reserve].forEach(element => {
     element.addEventListener("input", () => {
         if (element === dailyWorkload) {
@@ -142,43 +171,42 @@ loadScenario.addEventListener("change", updateScenario);
     });
 });
 
+// Кнопка пересчёта
+
 document.getElementById("calculateBtn")
     .addEventListener("click", calculateStaff);
 
-// Расчёт численности
-
-let currentStaff = 10;
-let currentSimultaneous = 7;
-let currentBaseStaff = 10;
-let currentReserve = 0;
+// Расчёт численности команды
 
 function calculateStaff() {
     const workload = Number(dailyWorkload.value);
     const hours = Number(productiveHours.value);
     const reservePercent = Number(reserve.value);
 
-    const message = document.getElementById("capacityMessage");
-
     if (
         !Number.isFinite(workload) ||
         !Number.isFinite(hours) ||
         !Number.isFinite(reservePercent) ||
         workload <= 0 ||
+        workload > 500 ||
         hours <= 0 ||
         hours > 12 ||
-        workload > 500 ||
         reservePercent < 0 ||
         reservePercent > 100
     ) {
-        message.textContent = "Проверьте введённые параметры.";
+        capacityMessage.textContent =
+            "Проверьте параметры: нагрузка должна быть больше 0, " +
+            "полезное время — от 1 до 12 часов, резерв — от 0 до 100%.";
+
         return;
     }
 
-    // Одновременно работающие менеджеры
+    // Необходимое количество операторов одновременно
 
     const simultaneous = Math.ceil(workload / hours);
 
-    // Покрытие 7 дней при графике 5/2
+    // Общий штат с учётом графика 5/2
+    // и покрытия отдела 7 дней в неделю
 
     const baseStaff = Math.ceil(
         simultaneous * DEPARTMENT_DAYS / SHIFTS_PER_WEEK
@@ -195,73 +223,138 @@ function calculateStaff() {
     currentBaseStaff = baseStaff;
     currentReserve = reservePercent;
 
-    document.getElementById("simultaneousStaff")
-        .textContent = simultaneous;
+    simultaneousStaff.textContent = simultaneous;
+    requiredStaff.textContent = totalStaff;
 
-    document.getElementById("requiredStaff")
-        .textContent = totalStaff;
-
-    message.textContent =
+    capacityMessage.textContent =
         `Базовая потребность: ${baseStaff} сотрудников. ` +
         `С резервом: ${totalStaff}. ` +
         `График: 5/2, покрытие: 7 дней в неделю.`;
 
-    document.getElementById("decisionStaff")
-        .textContent = totalStaff + " человек";
+    decisionStaff.textContent = totalStaff + " человек";
+    decisionReserve.textContent = reservePercent + "%";
+    decisionDays.textContent = "7 дней";
 
-    document.getElementById("decisionReserve")
-        .textContent = reservePercent + "%";
-
-    document.getElementById("decisionDays")
-        .textContent = "7 дней";
-
+    updateOperators();
     updateDecision(totalStaff, simultaneous);
 }
+
+// Работа ползунка операторов
+
+function updateOperators() {
+    const operators = Number(operatorsRange.value);
+    const workload = Number(dailyWorkload.value);
+    const hours = Number(productiveHours.value);
+
+    currentOperators = operators;
+
+    operatorsValue.textContent = operators;
+
+    // Распределяем общую полезную работу между операторами
+
+    const loadPerPerson = workload / operators;
+
+    workloadPerOperator.textContent =
+        `Нагрузка на одного оператора: ` +
+        `${loadPerPerson.toFixed(1)} часа в день. ` +
+        `Доступно по норме: ${hours} часов.`;
+
+    // Сравниваем выбранное количество операторов
+    // с расчётной потребностью
+
+    if (operators < currentSimultaneous) {
+        const deficit = currentSimultaneous - operators;
+
+        operatorsStatus.textContent =
+            `Дефицит: не хватает ${deficit} ` +
+            `${getOperatorWord(deficit)} для покрытия нагрузки.`;
+
+        operatorsStatus.className = "operators-status deficit";
+
+    } else if (operators > currentSimultaneous) {
+        const surplus = operators - currentSimultaneous;
+
+        operatorsStatus.textContent =
+            `Избыток: на ${surplus} ` +
+            `${getOperatorWord(surplus)} больше расчётной потребности.`;
+
+        operatorsStatus.className = "operators-status surplus";
+
+    } else {
+        operatorsStatus.textContent =
+            "Баланс: количество операторов соответствует расчётной потребности.";
+
+        operatorsStatus.className = "operators-status balanced";
+    }
+}
+
+// Правильное склонение слова «оператор»
+
+function getOperatorWord(number) {
+    const lastTwoDigits = number % 100;
+    const lastDigit = number % 10;
+
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+        return "операторов";
+    }
+
+    if (lastDigit === 1) {
+        return "оператор";
+    }
+
+    if (lastDigit >= 2 && lastDigit <= 4) {
+        return "оператора";
+    }
+
+    return "операторов";
+}
+
+// Изменение ползунка
+
+operatorsRange.addEventListener("input", updateOperators);
 
 // Управленческая рекомендация
 
 function updateDecision(totalStaff, simultaneous) {
-    const status = document.getElementById("decisionStatus");
-    const title = document.getElementById("decisionTitle");
-    const text = document.getElementById("decisionText");
-
     if (totalStaff <= OUTSOURCER_STAFF) {
-        status.textContent = "РАСЧЁТНАЯ МОЩНОСТЬ ДОСТАТОЧНА";
+        decisionStatus.textContent =
+            "РАСЧЁТНАЯ МОЩНОСТЬ ДОСТАТОЧНА";
 
-        title.textContent =
+        decisionTitle.textContent =
             "Собственная команда может покрыть расчётную нагрузку";
 
-        text.textContent =
+        decisionText.textContent =
             `Расчётная потребность — ${totalStaff} сотрудников. ` +
             `Одновременно на линии требуется ${simultaneous}. ` +
             "Это оценка численности, а не подтверждение экономической " +
             "выгодности перехода. Необходимо проверить качество обработки " +
             "и фактическую производительность.";
-    } else {
-        status.textContent = "ТРЕБУЕТСЯ ДОПОЛНИТЕЛЬНАЯ МОЩНОСТЬ";
 
-        title.textContent =
+    } else {
+        decisionStatus.textContent =
+            "ТРЕБУЕТСЯ ДОПОЛНИТЕЛЬНАЯ МОЩНОСТЬ";
+
+        decisionTitle.textContent =
             "Расчётная потребность превышает штат подрядчика";
 
-        text.textContent =
+        decisionText.textContent =
             `Требуется ${totalStaff} сотрудников против ` +
             `${OUTSOURCER_STAFF} у подрядчика. ` +
             "Необходимо пересмотреть организацию смен и резерв.";
     }
 }
 
-// Формирование рекомендации
+// Формирование итоговой рекомендации
 
 document.getElementById("recommendBtn")
     .addEventListener("click", () => {
-        const recommendation =
-            document.getElementById("recommendation");
 
         recommendation.hidden = false;
 
         recommendation.textContent =
             `При выбранном сценарии требуется ${currentStaff} сотрудников. ` +
-            `Одновременно работают ${currentSimultaneous}. ` +
+            `Одновременно по расчёту необходимо ${currentSimultaneous}. ` +
+            `В выбранной смене: ${currentOperators} операторов. ` +
             `Базовый штат: ${currentBaseStaff}. ` +
             `Дополнительный резерв: ${currentReserve}%. ` +
             `У подрядчика сейчас ${OUTSOURCER_STAFF} сотрудников. ` +

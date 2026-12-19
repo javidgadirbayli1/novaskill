@@ -402,6 +402,85 @@ input:focus {
     width: 100%;
 }
 
+/* Ползунок количества операторов */
+
+.operator-control {
+    padding: 15px;
+    background: #f5f8fc;
+    border: 1px solid #e5eaf1;
+    border-radius: 9px;
+}
+
+.range-header {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.range-header strong {
+    font-size: 27px;
+    color: #173c58;
+}
+
+.range-header span {
+    font-size: 11px;
+    color: #8290a4;
+}
+
+.control-block input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    height: 8px;
+    padding: 0;
+    margin: 8px 0;
+    border: none;
+    border-radius: 10px;
+    background: #dce5ed;
+    accent-color: #36b9a5;
+    cursor: pointer;
+}
+
+.control-block input[type="range"]:focus {
+    outline: none;
+    border: none;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #8290a4;
+    font-size: 10px;
+}
+
+.operators-status {
+    padding: 11px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.operators-status.deficit {
+    background: #fff0ed;
+    color: #bd493b;
+}
+
+.operators-status.surplus {
+    background: #edf3ff;
+    color: #4567b5;
+}
+
+.operators-status.balanced {
+    background: #eaf5f3;
+    color: #258b78;
+}
+
+.range-description {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #8290a4;
+}
+
 button {
     background: #173c58;
     color: white;
@@ -511,6 +590,10 @@ button:hover {
     color: #315d56;
     font-size: 12px;
     line-height: 1.7;
+}
+
+.recommendation[hidden] {
+    display: none;
 }
 
 footer {
@@ -623,5 +706,16 @@ footer span {
 
     .period-badge {
         white-space: normal;
+    }
+
+    .chart-card,
+    .response-panel,
+    .model-controls,
+    .model-output {
+        padding: 17px;
+    }
+
+    .decision-card {
+        padding: 20px;
     }
 }
